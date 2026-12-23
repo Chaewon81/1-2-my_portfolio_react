@@ -68,4 +68,4 @@ Never commit `.env`. The repository's `.gitignore` excludes `.env` and `.env.*`;
 ## Assignment submission
 
 - Source repository: [Chaewon81/1-2-my_portfolio_react](https://github.com/Chaewon81/1-2-my_portfolio_react)
-- Deployed site: add the Vercel or Netlify URL after deployment.
+- Deployed site: [my-portfolio-react-one-sage.vercel.app](https://my-portfolio-react-one-sage.vercel.app)
