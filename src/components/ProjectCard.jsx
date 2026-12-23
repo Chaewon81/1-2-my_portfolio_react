@@ -1,8 +1,9 @@
+import { memo } from 'react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../hooks/useLanguage.js'
 import { projectText } from '../lib/projectText.js'
 
-export function ProjectCard({ project }) {
+export const ProjectCard = memo(function ProjectCard({ project }) {
   const { language, t } = useLanguage()
   const kind = project.kind === 'Professional experience' ? t('kindProfessional') : project.kind === 'Work improvement' ? t('kindImprovement') : t('kindLearning')
   return (
@@ -12,4 +13,4 @@ export function ProjectCard({ project }) {
       <p className="muted">{projectText(project, 'summary', language)}</p>
     </Link>
   )
-}
+})
