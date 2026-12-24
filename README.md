@@ -87,9 +87,18 @@ Supabase는 PostgreSQL 테이블, 브라우저에서 사용할 수 있는 API, �
 
 ![프로젝트 등록 폼](public/screenshots/project-form.png)
 
-### 배포 CRUD 확인 방법
+### 배포 CRUD 캡처
 
-배포된 사이트에서 로그인한 뒤 테스트용 프로젝트를 하나 등록합니다. 상세 화면에서 수정해 저장하고, 마지막에 삭제합니다. 원격 API CRUD는 임시 행으로 생성·수정·삭제까지 확인했으며 해당 임시 행은 정리했습니다. 위 화면 캡처에는 각 단계의 성공 알림을 포함한 배포 브라우저 캡처가 아직 없습니다.
+로그인한 상태에서 배포 사이트의 프로젝트 등록, 목록, 상세, 삭제 후 화면을 캡처했습니다. 아래 캡처는 모두 테스트 프로젝트 `test`를 사용합니다.
+
+| 단계 | 캡처 |
+| --- | --- |
+| 등록 폼 입력 | ![테스트 프로젝트 등록 폼](public/screenshots/project-create-form.png) |
+| 등록 후 목록에서 확인 | ![등록된 테스트 프로젝트가 표시된 목록](public/screenshots/project-create-result.png) |
+| 상세 화면에서 수정·삭제 메뉴 확인 | ![수정과 삭제 메뉴가 있는 테스트 프로젝트 상세](public/screenshots/project-detail-actions.png) |
+| 삭제 후 목록에서 사라짐 확인 | ![테스트 프로젝트 삭제 후 목록](public/screenshots/project-delete-result.png) |
+
+원격 API로 수정 요청도 확인했고 임시 데이터는 정리했습니다. 현재 보관된 화면 캡처에는 수정 폼을 저장한 뒤의 결과 화면은 포함되어 있지 않습니다.
 
 ## 로컬 실행
 
