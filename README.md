@@ -9,13 +9,13 @@
 
 ## 주요 기능
 
-- 홈, 소개, 프로젝트 목록, 상세, 등록, 수정, 찾을 수 없음 페이지
-- Supabase 원격 데이터 목록·상세 조회와 등록·수정·삭제
-- 제목과 설명 필수 입력 검사, 저장 중·오류 상태 표시
-- 로딩·오류·빈 목록 안내와 프로젝트 유형 필터
-- 영어/한국어 화면 전환 및 선택 언어 저장
-- Context 전역 언어 상태와 `React.memo` 프로젝트 카드 최적화
-- 화면에서 사용하는 공통 React 컴포넌트와 데이터 훅 분리
+- 홈, 소개, 프로젝트 목록·상세, 프로젝트 등록·수정, 로그인, 찾을 수 없음 화면
+- Supabase에서 프로젝트 조회·등록·수정·삭제
+- Supabase Auth 이메일·비밀번호 가입과 로그인
+- 로그인 사용자만 등록 가능, 본인이 만든 프로젝트만 수정·삭제 가능
+- 로딩·오류·빈 목록 안내, 입력 검사, 저장 중 표시, 프로젝트 유형 필터
+- 영어·한국어 전환, Context 언어 상태, `React.memo` 프로젝트 카드 최적화
+- 모바일 화면에 대응하는 포트폴리오 레이아웃
 
 ## 화면 캡처
 
@@ -25,35 +25,31 @@
 
 ### 프로젝트 목록
 
-![Supabase 데이터가 표시된 프로젝트 목록](public/screenshots/projects.png)
+![프로젝트 목록](public/screenshots/projects.png)
 
 ### 프로젝트 상세
 
-![프로젝트 상세와 가독성을 개선한 기술 목록](public/screenshots/project-detail.png)
+![프로젝트 상세](public/screenshots/project-detail.png)
 
-### 프로젝트 등록
+### 프로젝트 등록 폼
 
 ![프로젝트 등록 폼](public/screenshots/project-form.png)
 
-## 사용 기술
-
-React, Vite, React Router, Supabase, CSS
-
-## 로컬 실행 방법
+## 로컬 실행
 
 1. Node.js LTS를 설치합니다.
-2. 터미널에서 이 폴더로 이동해 패키지를 설치합니다.
+2. 프로젝트 폴더에서 패키지를 설치합니다.
 
    ```bash
    npm install
    ```
 
-3. Supabase 대시보드의 SQL Editor에서 [`supabase/setup.sql`](supabase/setup.sql) 내용을 실행해 `projects` 테이블과 예시 데이터를 만듭니다.
-4. `.env.example`을 복사해 `.env` 파일을 만들고 Supabase 프로젝트 URL과 Publishable key를 입력합니다.
+3. Supabase SQL Editor에서 기존 데이터베이스라면 [`supabase/auth-migration.sql`](supabase/auth-migration.sql)을 실행합니다. 새 데이터베이스라면 [`supabase/setup.sql`](supabase/setup.sql)을 실행합니다. 이 설정은 기존 프로젝트를 누구나 읽을 수 있게 두고, 로그인 사용자는 자기 프로젝트만 변경할 수 있게 합니다.
+4. `.env.example`을 복사해 `.env`를 만들고 Supabase URL과 Publishable key를 입력합니다.
 
    ```env
-   VITE_SUPABASE_URL=https://내-프로젝트-id.supabase.co
-   VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_내-공개키
+   VITE_SUPABASE_URL=https://프로젝트-id.supabase.co
+   VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_공개키
    ```
 
 5. 개발 서버를 실행합니다.
@@ -62,10 +58,15 @@ React, Vite, React Router, Supabase, CSS
    npm run dev
    ```
 
-6. 터미널에 표시되는 로컬 주소를 브라우저에서 엽니다.
+## 계정 만들기
 
-## Supabase 데이터 정책 안내
+사이트에서 **로그인 → 계정 만들기**를 선택하고 이메일과 비밀번호를 입력합니다. Supabase의 이메일 확인이 켜져 있으면 받은편지함에서 확인을 마친 후 로그인합니다. 로그인하면 프로젝트 등록 메뉴가 나타납니다. 예전 예시 프로젝트는 기존 데이터로 보존되며 계정에서 수정·삭제할 수 없습니다.
 
-과제에서 로그인 없이 CRUD를 시연할 수 있도록 SQL에 공개 쓰기 정책을 포함했습니다. 배포 사이트에 접근할 수 있는 누구나 프로젝트를 조회·추가·수정·삭제할 수 있으므로, 공개해도 되는 예시 내용만 저장합니다. 실제 서비스로 운영할 때는 로그인과 쓰기 권한 제한을 추가해야 합니다.
+## 과제 확인
 
-`.env` 파일은 GitHub에 올리지 않습니다. `.gitignore`에서 `.env`를 제외하며, Vercel 배포 환경에는 Supabase 환경변수를 별도로 등록했습니다.
+```bash
+npm run lint
+npm run build
+```
+
+환경변수 파일은 Git에 올리지 않습니다. Supabase의 Publishable key는 브라우저용 키이며, 데이터 접근 권한은 SQL의 RLS 정책으로 제한합니다.

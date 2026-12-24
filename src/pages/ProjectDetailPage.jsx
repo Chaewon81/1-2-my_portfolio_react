@@ -8,9 +8,11 @@ import { NotFoundPage } from './NotFoundPage.jsx'
 import { useLanguage } from '../hooks/useLanguage.js'
 import { projectText } from '../lib/projectText.js'
 import { Button } from '../components/Button.jsx'
+import { useAuth } from '../hooks/useAuth.js'
 
 export function ProjectDetailPage() {
   const { language, t } = useLanguage()
+  const { user } = useAuth()
   const { id } = useParams()
   const navigate = useNavigate()
   const location = useLocation()
@@ -43,6 +45,6 @@ export function ProjectDetailPage() {
     <section className="section-block"><h2>{t('learningOutcome')}</h2><p className="section-copy">{projectText(project, 'learning', language)}</p></section>
     <section className="section-block"><h2>{t('toolsFocus')}</h2><div className="tools-panel">{(project.tools ?? []).length ? project.tools.map((tool) => <span className="tool-chip" key={tool}>{tool}</span>) : <span className="muted">—</span>}</div></section>
     {deleteError && <ErrorState message={`Could not delete this project. ${deleteError}`} />}
-    <div className="inline-actions"><Link className="button button-quiet" to="/projects">{t('backProjects')}</Link><Link className="button button-primary" to={`/projects/${id}/edit`}>{t('editProject')}</Link><Button variant="danger" onClick={handleDelete} disabled={deleting}>{deleting ? t('deleting') : t('deleteProject')}</Button></div>
+    <div className="inline-actions"><Link className="button button-quiet" to="/projects">{t('backProjects')}</Link>{user && project.user_id === user.id && <><Link className="button button-primary" to={`/projects/${id}/edit`}>{t('editProject')}</Link><Button variant="danger" onClick={handleDelete} disabled={deleting}>{deleting ? t('deleting') : t('deleteProject')}</Button></>}</div>
   </article>
 }

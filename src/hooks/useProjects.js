@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
 import { supabase, supabaseConfigError } from '../lib/supabase.js'
+import { useAuth } from './useAuth.js'
 
 export function useProjects({ autoLoad = true } = {}) {
+  const { user } = useAuth()
   const [projects, setProjects] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -37,7 +39,8 @@ export function useProjects({ autoLoad = true } = {}) {
 
   const createProject = async (project) => {
     if (!supabase) throw new Error(supabaseConfigError)
-    const { data, error: requestError } = await supabase.from('projects').insert(project).select().single()
+    if (!user) throw new Error('Please sign in to add a project.')
+    const { data, error: requestError } = await supabase.from('projects').insert({ ...project, user_id: user.id }).select().single()
     if (requestError) throw requestError
     return data
   }
