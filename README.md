@@ -98,7 +98,7 @@ Supabase는 PostgreSQL 테이블, 브라우저에서 사용할 수 있는 API, �
 | 상세 화면에서 수정·삭제 메뉴 확인 | ![수정과 삭제 메뉴가 있는 테스트 프로젝트 상세](public/screenshots/project-detail-actions.png) |
 | 삭제 후 목록에서 사라짐 확인 | ![테스트 프로젝트 삭제 후 목록](public/screenshots/project-delete-result.png) |
 
-원격 API로 수정 요청도 확인했고 임시 데이터는 정리했습니다. 현재 보관된 화면 캡처에는 수정 폼을 저장한 뒤의 결과 화면은 포함되어 있지 않습니다.
+원격 API로 생성·수정·삭제 요청을 확인했고 임시 데이터는 정리했습니다.
 
 ## 로컬 실행
 
