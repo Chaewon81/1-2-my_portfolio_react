@@ -324,7 +324,7 @@ my-portfolio-react/
 
 - [x] Context로 언어 상태를 전역 관리하고 선택을 저장
 - [x] `React.memo`로 프로젝트 카드를 메모이제이션해 필터 변경 시 유지되는 카드의 불필요한 재렌더링을 줄임
-- [x] Supabase Auth 이메일 로그인·가입과 보호 경로 추가 (코드·SQL 마이그레이션 준비; Supabase SQL Editor에서 마이그레이션 실행 필요)
+- [x] Supabase Auth 이메일 로그인·가입과 보호 경로 추가 (SQL 마이그레이션 적용 완료)
 - [x] 한국어/영어 화면 문구 전환
 - 기존 포트폴리오의 다크 모드 확장
 

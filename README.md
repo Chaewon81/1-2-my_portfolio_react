@@ -17,6 +17,12 @@
 - 영어·한국어 전환, Context 언어 상태, `React.memo` 프로젝트 카드 최적화
 - 모바일 화면에 대응하는 포트폴리오 레이아웃
 
+## 완료한 보너스 과제
+
+- **Context 언어 관리:** 언어 상태를 Context로 공유하고, 선택한 언어를 저장해 다시 방문해도 유지합니다.
+- **React.memo 최적화:** 프로젝트 카드를 메모이제이션해 목록 필터를 바꿀 때 유지되는 카드의 불필요한 재렌더링을 줄였습니다.
+- **Supabase Auth와 보호 경로:** 이메일 가입·로그인을 구현했습니다. 프로젝트 등록은 로그인한 사용자만 할 수 있고, 수정·삭제는 본인 소유 프로젝트에만 허용됩니다. 기존 프로젝트 열람은 로그인 없이 가능합니다.
+
 ## 화면 캡처
 
 ### 홈
@@ -44,7 +50,7 @@
    npm install
    ```
 
-3. Supabase SQL Editor에서 기존 데이터베이스라면 [`supabase/auth-migration.sql`](supabase/auth-migration.sql)을 실행합니다. 새 데이터베이스라면 [`supabase/setup.sql`](supabase/setup.sql)을 실행합니다. 이 설정은 기존 프로젝트를 누구나 읽을 수 있게 두고, 로그인 사용자는 자기 프로젝트만 변경할 수 있게 합니다.
+3. Supabase SQL Editor에서 기존 데이터베이스라면 [`supabase/auth-migration.sql`](supabase/auth-migration.sql)을 실행합니다. 새 데이터베이스라면 [`supabase/setup.sql`](supabase/setup.sql)을 실행합니다. 이 설정은 기존 프로젝트를 누구나 읽을 수 있게 두고, 로그인 사용자는 자기 프로젝트만 변경할 수 있게 합니다. 현재 과제 Supabase에는 이 설정을 적용했습니다.
 4. `.env.example`을 복사해 `.env`를 만들고 Supabase URL과 Publishable key를 입력합니다.
 
    ```env
